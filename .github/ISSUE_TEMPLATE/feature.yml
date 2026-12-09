@@ -1,0 +1,24 @@
+name: Improvement proposal
+description: Propose a bounded improvement without implementing it first.
+title: "[Proposal]: "
+labels: [enhancement, needs-triage]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and evidence
+    validations:
+      required: true
+  - type: textarea
+    id: authority
+    attributes:
+      label: Human-authority boundary
+      description: State what must remain reversible and what the agent must never authorize.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Smallest useful outcome
+    validations:
+      required: true

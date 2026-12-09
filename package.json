@@ -1,6 +1,9 @@
 {
   "name": "signlatch",
   "version": "0.1.0",
+  "engines": {
+    "node": ">=22 <25"
+  },
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -20,6 +23,7 @@
     "test:browser": "playwright test",
     "test:integration": "tsx --test --test-concurrency=1 tests-integration/**/*.test.ts",
     "test:harness": "tsx scripts/run-approval-harness.ts",
+    "examples:verify": "tsx scripts/verify-public-examples.ts",
     "operator:live-proof": "tsx scripts/run-live-esign-proof.ts",
     "operator:live-preflight": "tsx scripts/check-live-readiness.ts",
     "operator:reconciliation-report": "tsx scripts/report-esign-reconciliation.ts",
@@ -33,8 +37,8 @@
     "check:integration": "pnpm check && pnpm test:integration"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "1.32.1",
-    "next": "16.4.2",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "next": "16.5.1",
     "postgres": "^3.4.9",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -47,7 +51,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.2",
+    "eslint-config-next": "16.5.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   },

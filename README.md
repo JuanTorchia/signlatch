@@ -4,12 +4,31 @@ Human authority for agentic documents.
 
 SignLatch is a public hackathon project for the Foxit Software challenge **Your Agent Shouldn't Sign That** at DevNetwork [API + Cloud + AI] Hackathon 2026. It places a visible, auditable approval checkpoint between reversible AI document preparation and the irreversible act of sending a document for electronic signature.
 
+[![CI](https://github.com/JuanTorchia/signlatch/actions/workflows/ci.yml/badge.svg)](https://github.com/JuanTorchia/signlatch/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/github/package-json/v/JuanTorchia/signlatch)](CHANGELOG.md)
+[![Node.js](https://img.shields.io/badge/Node.js-22--24-339933?logo=node.js&logoColor=white)](package.json)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Live showcase](https://img.shields.io/badge/showcase-live-0f766e)](https://signlatch.juanchi.dev/)
+
+[![SignLatch binds the exact review hash before human approval](evidence/m3/browser-journey/hash-and-latch.png)](https://signlatch.juanchi.dev/)
+
+Start with the [safe public showcase](https://signlatch.juanchi.dev/), the
+[local quickstart](#development), or the [CI-verified approval examples](examples/README.md).
+
 ## Architecture
 
 ```text
 Plain-language request → Agent → Foxit PDF MCP → Policy engine
 → Human approval latch → Foxit eSign → Verified audit trail
 ```
+
+| Boundary | Runnable evidence |
+|---|---|
+| Parse a bounded procurement intent | [`examples/agreement-intent.json`](examples/agreement-intent.json) |
+| Bind the exact artifact, recipients and fields | [`examples/approval-envelope.json`](examples/approval-envelope.json) |
+| Reject modified, expired, replayed or mismatched approval | `pnpm test:harness` |
+| Verify provider callbacks before state changes | `pnpm test:contract` |
+| Reconcile dispatch and completion safely | `pnpm test:integration` with an isolated PostgreSQL database |
 
 See [docs/architecture.md](docs/architecture.md) for trust boundaries and the
 implementation sequence. Architectural decisions are recorded in
@@ -39,6 +58,10 @@ Run the same quality gate used by CI:
 ```bash
 pnpm check
 ```
+
+Compatibility: Node.js 22–24, pnpm 11.28.7, PostgreSQL 17 for integration tests,
+and a modern Chromium browser for the Playwright journey. Foxit credentials are
+only required for explicitly enabled live-provider operations.
 
 Run the human-authority attack harness directly:
 

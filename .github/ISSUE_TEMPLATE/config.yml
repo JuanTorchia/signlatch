@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question in Discussions
+    url: https://github.com/JuanTorchia/signlatch/discussions/new?category=q-a
+    about: Ask about setup, architecture, or the safe fixture path.
+  - name: Report a vulnerability privately
+    url: https://github.com/JuanTorchia/signlatch/security/advisories/new
+    about: Do not publish approval or provider bypasses in an issue.

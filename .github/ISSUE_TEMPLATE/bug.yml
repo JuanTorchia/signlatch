@@ -1,0 +1,30 @@
+name: Bug report
+description: Report a reproducible SignLatch failure using synthetic data.
+title: "[Bug]: "
+labels: [bug, needs-triage]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: OS, Node.js, browser, PostgreSQL, fixture or live-provider path
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal synthetic reproduction
+      description: Include expected and actual results. Remove documents, signatures, credentials and personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: boundary
+    attributes:
+      label: Affected boundary
+      description: Approval, artifact binding, dispatch, webhook, completion, reconciliation, privacy, or documentation.
